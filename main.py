@@ -3,10 +3,11 @@
 
 A complete, beginner-friendly donut recipe for 1 kg of high-protein
 (bread) flour, enriched with Greek yogurt and skim milk powder for
-about 8 g protein per donut. Exact baker's-percentage amounts,
-kneading / proofing / frying steps with times and temperatures, a
-classic vanilla glaze and a brown-butter maple glaze with flaky salt,
-and three fail-proof tips.
+about 8 g protein per donut. Exact baker's-percentage amounts, a
+5-minute milk-powder bloom step, kneading / proofing / frying steps
+with times and temperatures, the signature brown-butter maple glaze
+with flaky salt as Glaze 1 and a classic vanilla glaze as the
+no-maple-syrup fallback, and three fail-proof tips.
 
 Writes the recipe to entry.txt inside MAKEFUN_OUTPUT_DIR (or /output).
 """
@@ -18,15 +19,16 @@ from pathlib import Path
 RECIPE = """DONUT DUEL: THE 1 KG HIGH-PROTEIN RECIPE
 ========================================
 
-24 donuts, about 8 g protein each — crackly-edged, cloud-soft inside,
-dipped in brown-butter maple.
+24 donuts, about 8 g protein each — dipped in brown-butter maple,
+the edges turning amber and nutty as they fry, the salty-sweet maple
+setting glossy, then crackling under the salt flakes.
 
 This is the batch to make when the whole house smells like a bakery and
 nobody can wait for the glaze to set. The dough is enriched the honest
 way: high-protein flour plus Greek yogurt and skim milk powder, so the
 batch carries about 185 g protein — roughly 8 g per donut — and the
-crumb stays cloud-soft inside while the edges fry up crackly and
-golden. Yield: about 24 donuts.
+crumb stays warm and tender under the salt flakes while the edges fry
+up amber and nutty. Yield: about 24 donuts.
 
 INGREDIENTS — THE DOUGH
 ------------------------
@@ -42,60 +44,70 @@ INGREDIENTS — THE DOUGH
 - 2 tsp vanilla extract
 - Frying oil, for a pot deep enough to float the donuts
 
-At about 57% hydration, this dough is soft and supple rather than
-stiff — easy to knead, easy to roll, and it fries up light instead
-of dense.
+True-water math, so the hydration figure is honest: milk 400 ml at
+~87% water + yogurt 150 g at ~80% water + eggs 100 g at ~75% water
++ butter 120 g at ~16% water gives about 565 g water — about 57%
+true hydration against the 1000 g flour. Skim milk powder binds
+water; it does not add it. At about 57% true hydration, this dough
+is soft and supple rather than stiff — easy to knead, easy to roll,
+and it fries up light instead of dense.
 
 METHOD
 ------
-1. Mix the dry ingredients. In a large bowl, whisk together the
-   1000 g flour, 10 g instant yeast, 150 g sugar, 16 g fine salt and
-   40 g skim milk powder until evenly combined.
-2. Add the wet ingredients. Pour in the 400 ml lukewarm milk, add the
+1. Bloom the milk powder. Whisk the 40 g skim milk powder into the
+   400 ml lukewarm milk and leave it for 5 minutes. The powder
+   blooms, sweetens and softens the crumb — that is its whole job
+   in this dough.
+2. Mix the dry ingredients. In a large bowl, whisk together the
+   1000 g flour, 10 g instant yeast, 150 g sugar and 16 g fine salt
+   until evenly combined.
+3. Add the wet ingredients. Pour in the bloomed milk, add the
    150 g non-fat Greek yogurt, crack in the 2 eggs and add the 2 tsp
    vanilla extract. Stir until a shaggy dough forms and no dry flour
    remains.
-3. Knead. Knead for about 8 minutes until the dough comes together
+4. Knead. Knead for about 8 minutes until the dough comes together
    and starts to smooth out.
-4. Add the butter. Add the 120 g softened butter a little at a time,
+5. Add the butter. Add the 120 g softened butter a little at a time,
    kneading until each piece disappears before adding the next. Keep
    kneading for about 10 more minutes, until the dough is smooth,
    elastic and passes the windowpane test: stretch a small piece thin
    enough to see light through it without tearing.
-5. Bulk proof. Shape the dough into a ball, cover the bowl and let it
+6. Bulk proof. Shape the dough into a ball, cover the bowl and let it
    rise for 60-90 minutes at warm room temperature, until doubled
    in size.
-6. Shape. Roll the dough out to 1.5 cm thick on a lightly floured
+7. Shape. Roll the dough out to 1.5 cm thick on a lightly floured
    surface. Cut out donuts with a donut cutter (or a wide glass and a
    small bottle cap for the holes). Re-roll the scraps once.
-7. Final proof. Place the donuts on floured trays, cover loosely and
+8. Final proof. Place the donuts on floured trays, cover loosely and
    let them rise for 30-45 minutes, until puffy. Use the poke test,
    not the clock: press a fingertip gently into a donut — the dent
    should spring back slowly. If it springs back fast, give it more
    time; if it stays dented, it has gone too far.
-8. Fry. Heat the oil to 175-180 C. Fry 2-3 donuts at a time for
-   60-90 seconds per side, until deep golden with crackly edges. Lift
-   out with a slotted spoon and drain on a wire rack, never on paper
-   towels — paper traps steam and makes the bottoms soggy.
+9. Fry. Heat the oil to 175-180 C. Fry 2-3 donuts at a time for
+   60-90 seconds per side, until deep amber on both sides with crisp,
+   nutty edges. Lift out with a slotted spoon and drain on a wire
+   rack, never on paper towels — paper traps steam and makes the
+   bottoms soggy.
 
-GLAZE 1 — CLASSIC VANILLA
--------------------------
-Whisk 200 g icing sugar with 3-4 tbsp milk and 1 tsp vanilla until
-smooth and pourable. Dip each donut while it is still slightly warm,
-let the excess drip off, and set on the rack until the glaze turns
-matte and crackly.
-
-GLAZE 2 — Brown-Butter Maple with Flaky Salt
+GLAZE 1 — Brown-Butter Maple with Flaky Salt
 ---------------------------------------------
 Brown 60 g butter in a small pan over medium heat, swirling often,
 until it turns nutty and amber — about 2-3 minutes. Take it off the
 heat at once so it does not burn. Whisk the brown butter with
-120 ml maple syrup, 120 g icing sugar and 1/2 tsp flaky sea salt
+120 ml maple syrup, 150 g icing sugar and 1/2 tsp flaky sea salt
 until smooth and glossy. Dip the tops of the donuts, let the excess
 drip off, and leave to set for 10 minutes. The nutty butter and salty
 sweet maple make this the glaze people ask about.
 
-For a second everyday variation instead, toss warm donuts in
+GLAZE 2 — CLASSIC VANILLA (IF YOU HAVE NO MAPLE SYRUP)
+-------------------------------------------------------
+Whisk 200 g icing sugar with 3-4 tbsp milk and 1 tsp vanilla until
+smooth and pourable. Dip each donut while it is still slightly warm,
+let the excess drip off, and set on the rack until the glaze turns
+matte. This is the fallback for when there is no maple syrup in the
+cupboard.
+
+For a third everyday option instead, toss warm donuts in
 cinnamon sugar: 100 g sugar mixed with 2 tsp cinnamon.
 
 THREE FAIL-PROOF TIPS
@@ -110,8 +122,8 @@ THREE FAIL-PROOF TIPS
    once crashes the oil temperature, and every donut in the pot turns
    greasy. Patience is the cheapest ingredient in this recipe.
 
-Serve warm, with the glaze just set and the crumb still cloud-soft.
-They will not last the hour.
+Serve warm, with the glaze just set and the crumb still warm and
+tender under the salt flakes. They will not last the hour.
 """
 
 
@@ -122,6 +134,13 @@ def main() -> int:
     assert "150 g sugar" in RECIPE, "recipe missing 150 g sugar"
     assert "Greek yogurt" in RECIPE, "recipe missing Greek yogurt"
     assert "Brown-Butter Maple" in RECIPE, "recipe missing brown-butter maple glaze"
+    assert "GLAZE 1 — Brown-Butter Maple" in RECIPE, "signature glaze must be Glaze 1"
+    assert "bloom" in RECIPE, "recipe missing milk-powder bloom step"
+    assert "57% true hydration" in RECIPE, "recipe missing true-hydration derivation"
+    assert "150 g icing sugar" in RECIPE, "maple glaze must use 150 g icing sugar"
+    assert "cloud-soft" not in RECIPE, "forbidden descriptor cloud-soft still present"
+    assert "crackly-edged" not in RECIPE, "forbidden descriptor crackly-edged still present"
+    assert "golden" not in RECIPE, "bare descriptor golden still present"
     assert "8 g protein" in RECIPE, "recipe missing 8 g protein per donut"
     assert "120 g unsalted butter" in RECIPE, "recipe missing 120 g butter"
     assert "CLASSIC VANILLA" in RECIPE, "recipe missing vanilla glaze"
