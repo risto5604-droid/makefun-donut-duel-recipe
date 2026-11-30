@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Donut Duel: The 1 kg High-Protein Recipe.
+
+A complete, beginner-friendly donut recipe for 1 kg of high-protein
+(bread) flour. Exact baker's-percentage amounts, kneading / proofing /
+frying steps with times and temperatures, two glazes, and three
+fail-proof tips.
+
+Writes the recipe to entry.txt inside MAKEFUN_OUTPUT_DIR (or /output).
+"""
+
+import os
+import sys
+from pathlib import Path
+
+RECIPE = """DONUT DUEL: THE 1 KG HIGH-PROTEIN RECIPE
+========================================
+
+Pillowy, golden donuts with a crackling crust and a soft, cloud-like
+crumb — made from a full kilo of high-protein flour. This is the batch
+to make when the whole house smells like a bakery and nobody can wait
+for the glaze to set. Yield: about 24 donuts.
+
+INGREDIENTS — THE DOUGH
+------------------------
+- 1000 g high-protein (bread) flour
+- 10 g instant yeast
+- 120 g sugar
+- 16 g fine salt
+- 2 large eggs (about 100 g)
+- 450 ml whole milk, lukewarm
+- 120 g unsalted butter, softened
+- 2 tsp vanilla extract
+- Frying oil, for a pot deep enough to float the donuts
+
+METHOD
+------
+1. Mix the dry ingredients. In a large bowl, whisk together the
+   1000 g flour, 10 g instant yeast, 120 g sugar and 16 g fine salt
+   until evenly combined.
+2. Add the wet ingredients. Pour in the 450 ml lukewarm milk, crack in
+   the 2 eggs and add the 2 tsp vanilla extract. Stir until a shaggy
+   dough forms and no dry flour remains.
+3. Knead. Knead for about 8 minutes until the dough comes together
+   and starts to smooth out.
+4. Add the butter. Add the 120 g softened butter a little at a time,
+   kneading until each piece disappears before adding the next. Keep
+   kneading for about 10 more minutes, until the dough is smooth,
+   elastic and passes the windowpane test: stretch a small piece thin
+   enough to see light through it without tearing.
+5. Bulk proof. Shape the dough into a ball, cover the bowl and let it
+   rise for 60-90 minutes at warm room temperature, until doubled
+   in size.
+6. Shape. Roll the dough out to 1.5 cm thick on a lightly floured
+   surface. Cut out donuts with a donut cutter (or a wide glass and a
+   small bottle cap for the holes). Re-roll the scraps once.
+7. Final proof. Place the donuts on floured trays, cover loosely and
+   let them rise for 30-45 minutes, until puffy. Use the poke test,
+   not the clock: press a fingertip gently into a donut — the dent
+   should spring back slowly. If it springs back fast, give it more
+   time; if it stays dented, it has gone too far.
+8. Fry. Heat the oil to 175-180 C. Fry 2-3 donuts at a time for
+   60-90 seconds per side, until deep golden. Lift out with a slotted
+   spoon and drain on a wire rack, never on paper towels — paper
+   traps steam and makes the bottoms soggy.
+
+GLAZE 1 — CLASSIC VANILLA
+-------------------------
+Whisk 200 g icing sugar with 3-4 tbsp milk and 1 tsp vanilla until
+smooth and pourable. Dip each donut while it is still slightly warm,
+let the excess drip off, and set on the rack until the glaze turns
+matte and crackly.
+
+GLAZE 2 — CHOCOLATE
+-------------------
+Gently melt 150 g dark chocolate with 120 ml cream and 1 tbsp butter
+until glossy and smooth. Dip the tops of the donuts, let the excess
+drip off, and leave to set for 10 minutes. For a second everyday
+variation instead, toss warm donuts in cinnamon sugar: 100 g sugar
+mixed with 2 tsp cinnamon.
+
+THREE FAIL-PROOF TIPS
+---------------------
+1. Use a thermometer. Oil below 170 C makes greasy donuts; oil above
+   185 C burns the outside while the centre stays raw. The sweet spot
+   is 175-180 C, every single time.
+2. Do not over-proof. The poke test, not the clock, decides when a
+   donut is ready to fry. Over-proofed donuts collapse in the oil and
+   soak it up like a sponge.
+3. Fry in small batches and never crowd the pot. Too many donuts at
+   once crashes the oil temperature, and every donut in the pot turns
+   greasy. Patience is the cheapest ingredient in this recipe.
+
+Serve warm, with the glaze just set and the crumb still soft. They
+will not last the hour.
+"""
+
+
+def main() -> int:
+    # Gate: the recipe must contain the key numbers and both glazes.
+    assert "1000" in RECIPE, "recipe missing 1000 g flour"
+    assert "175" in RECIPE, "recipe missing 175 C frying temperature"
+    assert "120 g unsalted butter" in RECIPE, "recipe missing 120 g butter"
+    assert "CLASSIC VANILLA" in RECIPE, "recipe missing vanilla glaze"
+    assert "CHOCOLATE" in RECIPE, "recipe missing chocolate glaze"
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "entry.txt"
+    out_path.write_text(RECIPE, encoding="utf-8")
+
+    # Read it back and verify the write round-tripped intact.
+    written = out_path.read_text(encoding="utf-8")
+    assert written == RECIPE, "entry.txt does not match the recipe"
+    assert "175-180 C" in written, "entry.txt missing frying temperature"
+
+    print(f"Wrote {len(RECIPE)} characters to {out_path} (verified)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
