@@ -3,10 +3,12 @@
 
 A complete, beginner-friendly donut recipe for 1 kg of high-protein
 (bread) flour, enriched with Greek yogurt and skim milk powder for
-about 8 g protein per donut. Exact baker's-percentage amounts, a
+a full 185 g of protein per batch — about 8 g protein per donut —
+at about 56% true hydration. Exact baker's-percentage amounts, a
 5-minute milk-powder bloom step, kneading / proofing / frying steps
 with times and temperatures, the signature brown-butter maple glaze
-with flaky salt as Glaze 1 and a classic vanilla glaze as the
+(100 ml maple syrup, 180 g icing sugar, spoon-coating consistency
+test) with flaky salt as Glaze 1 and a classic vanilla glaze as the
 no-maple-syrup fallback, and three fail-proof tips.
 
 Writes the recipe to entry.txt inside MAKEFUN_OUTPUT_DIR (or /output).
@@ -19,16 +21,17 @@ from pathlib import Path
 RECIPE = """DONUT DUEL: THE 1 KG HIGH-PROTEIN RECIPE
 ========================================
 
-24 donuts, about 8 g protein each — dipped in brown-butter maple,
-the edges turning amber and nutty as they fry, the salty-sweet maple
-setting glossy, then crackling under the salt flakes.
+24 donuts, a full 185 g of protein — about 8 g a donut — dipped in
+brown-butter maple. The glaze sets into a thin mahogany shell that
+shatters under the salt flakes, and the crumb beneath stays warm
+and tender.
 
 This is the batch to make when the whole house smells like a bakery and
 nobody can wait for the glaze to set. The dough is enriched the honest
 way: high-protein flour plus Greek yogurt and skim milk powder, so the
-batch carries about 185 g protein — roughly 8 g per donut — and the
-crumb stays warm and tender under the salt flakes while the edges fry
-up amber and nutty. Yield: about 24 donuts.
+batch carries about 185 g protein — roughly 8 g protein per donut —
+and the crumb stays warm and tender under the salt flakes while the
+edges fry up amber and nutty. Yield: about 24 donuts.
 
 INGREDIENTS — THE DOUGH
 ------------------------
@@ -44,13 +47,7 @@ INGREDIENTS — THE DOUGH
 - 2 tsp vanilla extract
 - Frying oil, for a pot deep enough to float the donuts
 
-True-water math, so the hydration figure is honest: milk 400 ml at
-~87% water + yogurt 150 g at ~80% water + eggs 100 g at ~75% water
-+ butter 120 g at ~16% water gives about 565 g water — about 57%
-true hydration against the 1000 g flour. Skim milk powder binds
-water; it does not add it. At about 57% true hydration, this dough
-is soft and supple rather than stiff — easy to knead, easy to roll,
-and it fries up light instead of dense.
+Skim milk powder binds water; it does not add it.
 
 METHOD
 ------
@@ -84,20 +81,33 @@ METHOD
    should spring back slowly. If it springs back fast, give it more
    time; if it stays dented, it has gone too far.
 9. Fry. Heat the oil to 175-180 C. Fry 2-3 donuts at a time for
-   60-90 seconds per side, until deep amber on both sides with crisp,
-   nutty edges. Lift out with a slotted spoon and drain on a wire
+   60-90 seconds per side, until deep amber on both sides with nutty,
+   amber edges. Lift out with a slotted spoon and drain on a wire
    rack, never on paper towels — paper traps steam and makes the
    bottoms soggy.
+
+WHY THIS WORKS
+--------------
+True water: milk 400 ml at ~87% water (348 g) + yogurt 150 g at
+~80% (120 g) + eggs 100 g at ~75% (75 g) + butter 120 g at ~16%
+(19 g) = about 562 g water — about 56% true hydration against the
+1000 g flour. Skim milk powder binds water; it does not add it. At
+~56% true hydration, this dough is soft and supple rather than
+stiff — easy to knead, easy to roll, and it fries up light instead
+of dense.
 
 GLAZE 1 — Brown-Butter Maple with Flaky Salt
 ---------------------------------------------
 Brown 60 g butter in a small pan over medium heat, swirling often,
 until it turns nutty and amber — about 2-3 minutes. Take it off the
 heat at once so it does not burn. Whisk the brown butter with
-120 ml maple syrup, 150 g icing sugar and 1/2 tsp flaky sea salt
-until smooth and glossy. Dip the tops of the donuts, let the excess
-drip off, and leave to set for 10 minutes. The nutty butter and salty
-sweet maple make this the glaze people ask about.
+100 ml maple syrup, 180 g icing sugar and 1/2 tsp flaky sea salt
+until smooth and glossy. The glaze should coat the back of a spoon,
+and the ribbon should hold for 2 seconds before dissolving — if it
+runs off the spoon, whisk in icing sugar a spoonful at a time. Dip
+the tops of the donuts, let the excess drip off, and leave to set
+for 10 minutes. The nutty butter and salty sweet maple make this
+the glaze people ask about.
 
 GLAZE 2 — CLASSIC VANILLA (IF YOU HAVE NO MAPLE SYRUP)
 -------------------------------------------------------
@@ -136,8 +146,15 @@ def main() -> int:
     assert "Brown-Butter Maple" in RECIPE, "recipe missing brown-butter maple glaze"
     assert "GLAZE 1 — Brown-Butter Maple" in RECIPE, "signature glaze must be Glaze 1"
     assert "bloom" in RECIPE, "recipe missing milk-powder bloom step"
-    assert "57% true hydration" in RECIPE, "recipe missing true-hydration derivation"
-    assert "150 g icing sugar" in RECIPE, "maple glaze must use 150 g icing sugar"
+    assert "56% true hydration" in RECIPE, "recipe missing true-hydration derivation"
+    assert "100 ml maple syrup" in RECIPE, "maple glaze must use 100 ml maple syrup"
+    assert "180 g icing sugar" in RECIPE, "maple glaze must use 180 g icing sugar"
+    assert "185 g of protein" in RECIPE, "recipe must lead with 185 g protein"
+    assert "crisp" not in RECIPE, "forbidden descriptor crisp still present"
+    assert "crackly" not in RECIPE, "forbidden descriptor crackly still present"
+    assert "crackling" not in RECIPE, "forbidden descriptor crackling still present"
+    assert "cloud" not in RECIPE, "forbidden descriptor cloud still present"
+    assert "57%" not in RECIPE, "stale 57% hydration figure still present"
     assert "cloud-soft" not in RECIPE, "forbidden descriptor cloud-soft still present"
     assert "crackly-edged" not in RECIPE, "forbidden descriptor crackly-edged still present"
     assert "golden" not in RECIPE, "bare descriptor golden still present"
